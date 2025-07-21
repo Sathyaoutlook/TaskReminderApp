@@ -1,0 +1,39 @@
+body {
+    background-color: #f0f4f8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    max-width: 800px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.card {
+    border: none;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.07);
+}
+
+.reminder-item {
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.reminder-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.priority-badge {
+    font-size: 0.8em;
+    padding: 0.3em 0.7em;
+    border-radius: 0.3rem;
+    font-weight: bold;
+}
+
+.priority-High { background-color: #dc3545; color: white; }
+.priority-Medium { background-color: #ffc107; color: #212529; }
+.priority-Low { background-color: #17a2b8; color: white; }

@@ -1,0 +1,32 @@
+{% extends "base_reminder.html" %}
+
+{% block title %}Add Reminder{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h2 class="card-title text-center mb-4">Add New Reminder</h2>
+    <form method="POST" action="{{ url_for('add_reminder') }}">
+        <div class="mb-3">
+            <label for="task" class="form-label">Task:</label>
+            <input type="text" class="form-control" id="task" name="task" value="{{ task or '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="due_date" class="form-label">Due Date:</label>
+            <input type="date" class="form-control" id="due_date" name="due_date" value="{{ due_date_str or '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="priority" class="form-label">Priority:</label>
+            <select class="form-select" id="priority" name="priority">
+                <option value="High" {% if priority == 'High' %}selected{% endif %}>High</option>
+                <option value="Medium" {% if priority == 'Medium' or priority is none %}selected{% endif %}>Medium</option>
+                <option value="Low" {% if priority == 'Low' %}selected{% endif %}>Low</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="notes" class="form-label">Notes (Optional):</label>
+            <textarea class="form-control" id="notes" name="notes" rows="3">{{ notes or '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 btn-lg"><i class="fas fa-bell me-2"></i>Set Reminder</button>
+    </form>
+</div>
+{% endblock %}
